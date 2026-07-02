@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Home - ReserveIt{% endblock %}
+{% block content %}
+    <h1>Available Services</h1>
+    <p class="subtitle">Pick a service below to make a reservation.</p>
+
+    <div class="card-grid">
+        {% for service in services %}
+        <div class="card">
+            <h3>{{ service.name }}</h3>
+            <p>{{ service.description }}</p>
+            <p class="capacity">Capacity: {{ service.capacity }}</p>
+            <a class="btn" href="{{ url_for('reserve', service_id=service.id) }}">Reserve</a>
+        </div>
+        {% else %}
+        <p>No services available yet. Run <code>flask --app app.py init-db</code> to seed sample data.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

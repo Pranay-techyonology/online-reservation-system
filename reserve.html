@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Reserve {{ service.name }}{% endblock %}
+{% block content %}
+    <div class="form-box">
+        <h2>Reserve: {{ service.name }}</h2>
+        <p>{{ service.description }} &middot; Capacity: {{ service.capacity }}</p>
+
+        <form method="POST">
+            <label>Date</label>
+            <input type="date" name="date" min="{{ today }}" required>
+
+            <label>Time Slot</label>
+            <select name="time_slot" required>
+                {% for slot in time_slots %}
+                <option value="{{ slot }}">{{ slot }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Party Size</label>
+            <input type="number" name="party_size" min="1" max="{{ service.capacity }}" value="1" required>
+
+            <button type="submit" class="btn">Confirm Reservation</button>
+        </form>
+    </div>
+{% endblock %}

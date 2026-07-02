@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+    color: #1f2937;
+}
+.navbar {
+    background: #1f2937;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 30px;
+}
+.navbar .brand { color: #fff; font-weight: bold; font-size: 1.2rem; text-decoration: none; }
+.nav-links a { color: #d1d5db; text-decoration: none; margin-left: 18px; }
+.nav-links a:hover { color: #fff; }
+.nav-user { margin-left: 18px; color: #9ca3af; }
+
+.container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+
+.flash {
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+.flash-success { background: #d1fae5; color: #065f46; }
+.flash-danger { background: #fee2e2; color: #991b1b; }
+.flash-warning { background: #fef3c7; color: #92400e; }
+.flash-info { background: #dbeafe; color: #1e40af; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 20px; }
+.card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.card h3 { margin-top: 0; }
+.capacity { color: #6b7280; font-size: 0.9rem; }
+
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: #fff;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    margin-top: 10px;
+}
+.btn:hover { background: #1d4ed8; }
+.btn-sm { padding: 4px 10px; font-size: 0.85rem; margin-top: 0; }
+.btn-danger { background: #dc2626; }
+.btn-danger:hover { background: #b91c1c; }
+
+.form-box {
+    background: #fff;
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.form-box label { display: block; margin-top: 12px; font-weight: 600; font-size: 0.9rem; }
+.form-box input, .form-box select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+.hint { color: #6b7280; font-size: 0.85rem; }
+
+.res-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; }
+.res-table th, .res-table td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.status { padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; }
+.status-confirmed { background: #d1fae5; color: #065f46; }
+.status-cancelled { background: #fee2e2; color: #991b1b; }
+
+.subtitle { color: #6b7280; }

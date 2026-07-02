@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My Reservations{% endblock %}
+{% block content %}
+    <h1>My Reservations</h1>
+    <table class="res-table">
+        <thead>
+            <tr>
+                <th>Service</th><th>Date</th><th>Time</th><th>Party</th><th>Status</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for r in reservations %}
+            <tr>
+                <td>{{ r.service.name }}</td>
+                <td>{{ r.date }}</td>
+                <td>{{ r.time_slot }}</td>
+                <td>{{ r.party_size }}</td>
+                <td><span class="status status-{{ r.status }}">{{ r.status }}</span></td>
+                <td>
+                    {% if r.status == 'confirmed' %}
+                    <form method="POST" action="{{ url_for('cancel', reservation_id=r.id) }}">
+                        <button class="btn btn-sm btn-danger" type="submit">Cancel</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">You have no reservations yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
